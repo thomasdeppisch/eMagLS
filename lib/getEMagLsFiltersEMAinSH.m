@@ -87,7 +87,8 @@ Y_SH_pinv = Y_CH_pinv * getChToShExpansionMatrix(order, shDefinition).';
 emaIrDir_SH = pagemtimes(emaIrDir, Y_SH_pinv);
 
 % rotate the EMA sound field in SHs to impose the HRIR elevation
-sh_rot_matrix = zeros(numHarmonics, numHarmonics, numDirections);
+% initialize with identity, since horizontal directions are not rotated
+sh_rot_matrix = repmat(eye(numHarmonics), 1, 1, numDirections);
 for d = 1 : numDirections
     if hrirGridZenRad(d) ~= pi/2
         % NOTE: This uses the SHT convention of spherical harmonics.
